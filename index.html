@@ -1,0 +1,207 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Minha Cidade — Atravessando a Rua</title><style>
+:root{--navy:#263c56;--rose:#b75b7d;--light:#fff8f9;--line:#e3dce3;--green:#147a52;--yellow:#f7e4ac;--gray:#6c7582}*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:#f9f5f6;color:var(--navy)}button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #1b66c9;outline-offset:2px}.top{background:linear-gradient(105deg,#b4587b,#d38a99);color:white;padding:17px max(18px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.top h1{font-size:clamp(23px,4vw,31px);margin:0}.top p{margin:3px 0 0;font-size:13px}.tag{border:1px solid #ffffff70;background:#ffffff22;border-radius:50px;padding:7px 12px;font-size:12px;font-weight:800}.wrap{max-width:1210px;margin:auto;padding:18px 13px 40px}.intro{background:white;border:1px solid var(--line);border-radius:17px;padding:17px 20px;margin-bottom:15px}.intro p{margin:5px 0 0;color:#5f6a79}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}.scene,.side{background:white;border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:0 7px 22px #30253c0d}.scenehead{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:10px}.scenehead h2{font-size:20px;margin:0}.tools{display:flex;gap:7px;flex-wrap:wrap}.secondary{border:1px solid #dfd5df;background:#fff;border-radius:10px;padding:8px 10px;font-weight:750;color:#544c65}.board{position:relative;aspect-ratio:14/10;background:#d7ead2;border-radius:15px;overflow:hidden;isolation:isolate;border:1px solid #dbe2df}.board svg{position:absolute;inset:0;width:100%;height:100%;display:block}.ped{position:absolute;left:47%;top:85%;width:8%;height:16%;transform:translate(-50%,-50%);z-index:8;transition:top 2.8s linear,left 2.8s linear}.ped svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px #0004)}.ped.walk{top:19%}.ped:after{content:''}.talk{position:absolute;left:3%;bottom:3%;padding:9px 11px;border-radius:11px;background:#ffffffed;box-shadow:0 3px 10px #0002;max-width:85%;font-weight:750;font-size:13px;z-index:11}.cars{transition:opacity .3s}.cars.hidden{opacity:.1} .cars.scene-suppressed{opacity:0;visibility:hidden}.side{display:flex;flex-direction:column;gap:13px}.panel{background:#fff;border:1px solid var(--line);padding:14px;border-radius:14px}.panel h3{margin:0 0 7px;font-size:17px}.task{background:#fff6d9;border-color:#efdea2}.stepnum{display:inline-block;font-weight:800;color:#845d27;background:#ffedb0;padding:3px 8px;border-radius:99px;font-size:12px}.question{font-size:21px;font-weight:850;margin:10px 0 13px;line-height:1.22}.options{display:grid;gap:9px}.choice{background:white;border:2px solid #ead7df;border-radius:12px;padding:13px;min-height:53px;text-align:left;font-weight:760;color:var(--navy)}.choice:hover:not(:disabled){background:#f9eff3}.choice:disabled{cursor:default}.choice.correct{border-color:#53b181;background:#e4f6eb}.choice.incorrect{border-color:#db8994;background:#fff0f1}.feedback{padding:12px;border-radius:11px;margin-top:10px;font-weight:800;font-size:14px;display:none}.feedback.show{display:block}.feedback.yes{background:#e5f5ec;color:#14603f}.feedback.no{background:#fff0f0;color:#a33f4c}.primary{background:var(--rose);color:white;padding:12px 15px;border-radius:12px;font-weight:800}.primary:disabled{opacity:.4;cursor:default}.toolbar{display:flex;flex-wrap:wrap;gap:8px}.mini{font-size:13px;color:#5e6c79}.line{height:1px;background:#e9e2e5;margin:3px 0}.progress{height:10px;background:#eee8ee;border-radius:999px;overflow:hidden}.progress div{height:100%;background:#6aae8e;transition:width .2s}.safe{background:#f0f6fd;border-color:#dae8f4}.safe strong{color:#31567c}.foot{font-size:12px;text-align:center;color:#777;margin-top:16px}.large .choice{font-size:19px;padding:17px}.large .question{font-size:25px}.large .talk{font-size:16px}#lightRed,#lightGreen{transition:opacity .3s}.off{opacity:.14}@media(max-width:930px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .task{grid-row:span 2}}@media(max-width:620px){.side{display:flex}.board{aspect-ratio:1/1}.scene,.side{padding:10px}.wrap{padding:10px}.choice{padding:11px}.talk{font-size:11px}}
+.sceneSelect{padding:9px 10px;border:1px solid #dfd5df;border-radius:10px;background:white;color:var(--navy);font-weight:750;max-width:100%}.sceneBadge{display:inline-block;margin:8px 0 0;border-radius:999px;padding:5px 11px;background:#f0eaf5;color:#584970;font-size:12px;font-weight:800}.sceneOverlay{transition:opacity .25s ease}.rainLine{stroke:#62a6cb;stroke-width:4;opacity:.65;stroke-linecap:round}@media(prefers-reduced-motion:reduce){.ped{transition:none}.sceneOverlay{transition:none}}@media(max-width:600px){.sceneSelect{width:100%}}
+</style></head><body>
+<header class="top"><div><h1>Minha Cidade — Atravessando a Rua</h1><p>Um jogo para aprender a parar, esperar e atravessar com segurança</p></div><div class="tag">SIMULAÇÃO EDUCATIVA • NÃO É TRÂNSITO REAL</div></header>
+<main class="wrap"><section class="intro"><strong>Vamos ajudar o bonequinho?</strong><p>Observe o cenário, escolha o que fazer e acompanhe o bonequinho. Nas travessias, o bonequinho caminha <strong>com um adulto responsável</strong>.</p></section>
+<div class="layout"><section class="scene"><div class="scenehead"><h2>Cenário da cidade</h2><div class="tools"><button class="secondary" id="big">Figuras e letras grandes</button><button class="secondary" id="sound" aria-pressed="false">Som: desligado</button><button class="secondary" id="restart">Recomeçar</button></div></div>
+<div class="board" id="board" role="img" aria-label="Rua com faixa de pedestres, calçadas, carros parados, semáforo e duas pessoas aguardando para atravessar">
+<svg viewBox="0 0 840 600" preserveAspectRatio="none" aria-hidden="true">
+<!-- céu e calçadas --> <rect width="840" height="600" fill="#e1f4fd"/><rect y="0" width="840" height="117" fill="#e5edcd"/><rect y="117" width="840" height="78" fill="#ddd8cb"/><rect y="195" width="840" height="230" fill="#657382"/><rect y="425" width="840" height="175" fill="#e5ded0"/>
+<!-- casas --> <rect x="22" y="18" width="155" height="104" rx="6" fill="#fae1c7" stroke="#d4b8a1" stroke-width="3"/><path d="M13 30 L98 0 L185 30" fill="#b96e73" stroke="#a25360" stroke-width="5"/><rect x="86" y="55" width="34" height="67" fill="#a97959"/><rect x="37" y="43" width="31" height="33" fill="#b3d8ef"/><rect x="137" y="42" width="28" height="34" fill="#b3d8ef"/>
+<rect x="620" y="16" width="180" height="107" rx="5" fill="#d8edf6" stroke="#9bb7c6" stroke-width="3"/><path d="M613 20 L711 1 L806 20" fill="#90a8b8"/><rect x="641" y="37" width="138" height="29" rx="5" fill="#ffffff"/><text x="710" y="57" font-size="18" font-weight="800" text-anchor="middle" fill="#35536f">PRAÇA</text><rect x="657" y="77" width="26" height="46" fill="#c7dfed"/><rect x="741" y="78" width="26" height="45" fill="#c7dfed"/>
+<!-- rua --> <rect y="195" width="840" height="230" fill="#657382"/><g opacity=".9" stroke="#e7d5a2" stroke-width="5" stroke-dasharray="30 21"><line x1="0" y1="307" x2="840" y2="307"/></g>
+<!-- faixa --> <g fill="#fff" id="stripes"><rect x="333" y="200" width="174" height="20" rx="3"/><rect x="333" y="234" width="174" height="20" rx="3"/><rect x="333" y="268" width="174" height="20" rx="3"/><rect x="333" y="302" width="174" height="20" rx="3"/><rect x="333" y="336" width="174" height="20" rx="3"/><rect x="333" y="370" width="174" height="20" rx="3"/><rect x="333" y="404" width="174" height="18" rx="3"/></g>
+<!-- árvores --> <rect x="244" y="40" width="10" height="100" fill="#8e7054"/><circle cx="249" cy="38" r="39" fill="#83bf76"/><circle cx="223" cy="46" r="28" fill="#6eb261"/><rect x="566" y="40" width="10" height="100" fill="#8e7054"/><circle cx="571" cy="39" r="36" fill="#76ba65"/>
+<!-- carros que ficam imóveis na simulação --> <g id="cars" class="cars"><g transform="translate(60 235)"><rect width="190" height="62" rx="19" fill="#e9a45f" stroke="#bf7a38" stroke-width="4"/><rect x="41" y="-19" width="104" height="37" rx="12" fill="#addbf2" stroke="#bf7a38" stroke-width="4"/><circle cx="40" cy="57" r="16" fill="#394b5e"/><circle cx="149" cy="57" r="16" fill="#394b5e"/></g><g transform="translate(578 335)"><rect width="199" height="62" rx="19" fill="#77a8cf" stroke="#4e84ac" stroke-width="4"/><rect x="43" y="-19" width="111" height="37" rx="12" fill="#e6f8ff" stroke="#4e84ac" stroke-width="4"/><circle cx="46" cy="57" r="16" fill="#394b5e"/><circle cx="155" cy="57" r="16" fill="#394b5e"/></g></g>
+<!-- semáforo pedestres, luzes --> <g id="signalGroup"><rect x="518" y="157" width="14" height="112" fill="#364b5f"/><rect x="497" y="146" width="54" height="84" rx="12" fill="#273747"/><circle id="lightRed" cx="524" cy="166" r="13" fill="#f04e56"/><circle id="lightGreen" class="off" cx="524" cy="202" r="13" fill="#53d08d"/></g>
+<!-- novas situações visualmente distintas -->
+<g id="bikeScene" class="sceneOverlay" opacity="0" pointer-events="none">
+  <!-- Ciclista sozinho na rua, separado dos demais veículos. -->
+  <g transform="translate(598 294)">
+    <circle cx="34" cy="65" r="28" fill="none" stroke="#344f69" stroke-width="7"/>
+    <circle cx="156" cy="65" r="28" fill="none" stroke="#344f69" stroke-width="7"/>
+    <path d="M34 65 L91 65 L111 12 L156 65 L91 65 L66 14 L111 12"
+          fill="none" stroke="#168e83" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M64 12 H46 M111 12 L126 12" fill="none"
+          stroke="#344f69" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="93" cy="-42" r="17" fill="#e6b493"/>
+    <path d="M78 -54 Q92 -68 107 -53" fill="none" stroke="#694a38" stroke-width="8"/>
+    <path d="M91 -22 L97 18 M94 -2 L126 12 M95 14 L74 47 M95 17 L113 52"
+          fill="none" stroke="#426ca9" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <rect x="555" y="151" width="250" height="42" rx="11"
+        fill="#fff9e3" stroke="#dfbd67" stroke-width="2"/>
+  <text x="680" y="179" text-anchor="middle" font-size="22"
+        font-weight="800" fill="#805924">CICLISTA NA RUA</text>
+</g>
+<g id="rainScene" class="sceneOverlay" opacity="0" pointer-events="none">
+  <rect width="840" height="600" fill="#779cbb" opacity=".16"/>
+  <g class="rainLine"><path d="M40 60 l-16 24 M140 55 l-16 24 M250 92 l-16 24 M350 20 l-16 24 M450 75 l-16 24 M590 55 l-16 24 M710 32 l-16 24 M795 95 l-16 24 M70 252 l-16 24 M240 210 l-16 24 M390 250 l-16 24 M580 245 l-16 24 M740 260 l-16 24 M125 410 l-16 24 M310 405 l-16 24 M515 420 l-16 24 M680 400 l-16 24 M790 420 l-16 24 M48 528 l-16 24 M200 550 l-16 24 M400 542 l-16 24 M608 552 l-16 24 M780 535 l-16 24"/></g>
+  <ellipse cx="215" cy="530" rx="65" ry="12" fill="#9ed1e6" opacity=".7"/><ellipse cx="680" cy="565" rx="70" ry="14" fill="#9ed1e6" opacity=".7"/>
+  <rect x="575" y="145" width="215" height="42" rx="11" fill="#e6f3fa" stroke="#7aafcf" stroke-width="2"/><text x="683" y="173" text-anchor="middle" font-size="24" font-weight="850" fill="#3e6683">CHUVA</text>
+</g>
+<g id="garageScene" class="sceneOverlay" opacity="0" pointer-events="none">
+  <rect x="18" y="405" width="225" height="175" rx="8" fill="#e0d8c9" stroke="#b1a997" stroke-width="4"/>
+  <rect x="40" y="425" width="175" height="98" rx="7" fill="#717a84" stroke="#454e58" stroke-width="4"/>
+  <path d="M40 447 H215 M40 468 H215 M40 489 H215" stroke="#9faab6" stroke-width="4"/>
+  <g transform="translate(155 492)"><rect x="0" y="0" width="143" height="66" rx="13" fill="#9a79c6" stroke="#7653a8" stroke-width="4"/><rect x="25" y="-15" width="75" height="25" rx="9" fill="#c4e4fa" stroke="#7653a8" stroke-width="3"/><circle cx="29" cy="63" r="13" fill="#33445a"/><circle cx="114" cy="63" r="13" fill="#33445a"/></g>
+  <rect x="18" y="537" width="256" height="46" rx="10" fill="#fff4d8" stroke="#d6b474" stroke-width="2"/><text x="145" y="568" text-anchor="middle" font-size="22" font-weight="850" fill="#775a31">SAÍDA DE GARAGEM</text>
+</g>
+<g id="turnScene" class="sceneOverlay" opacity="0" pointer-events="none">
+  <!-- O carro vem da direita e fará uma curva para a esquerda em direção à faixa. -->
+  <path d="M752 221 C752 262 731 280 693 289 C653 300 619 307 585 316"
+        fill="none" stroke="#fff6cd" stroke-width="12" stroke-linecap="round"
+        stroke-dasharray="19 12"/>
+  <path d="M611 287 L577 320 L620 333"
+        fill="none" stroke="#ffe18b" stroke-width="12"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(625 344)">
+    <rect width="184" height="59" rx="18"
+          fill="#df936c" stroke="#aa5e3d" stroke-width="4"/>
+    <rect x="40" y="-20" width="100" height="35" rx="12"
+          fill="#c5ecfa" stroke="#aa5e3d" stroke-width="4"/>
+    <circle cx="38" cy="58" r="16" fill="#34475b"/>
+    <circle cx="148" cy="58" r="16" fill="#34475b"/>
+    <rect x="0" y="25" width="10" height="14" rx="3" fill="#fff5b5"/>
+  </g>
+  <rect x="548" y="130" width="265" height="44" rx="11"
+        fill="#fff2d9" stroke="#d5b16e" stroke-width="2"/>
+  <text x="680" y="158" text-anchor="middle" font-size="21"
+        font-weight="850" fill="#845b28">VIRA À ESQUERDA</text>
+</g>
+<!-- adulto fixo junto ao avatar --> <g id="adult" transform="translate(300 467)"><circle cx="0" cy="-22" r="13" fill="#dba781"/><path d="M-12 -33 Q0 -45 13 -33" fill="#5a423b"/><rect x="-15" y="-7" width="30" height="45" rx="12" fill="#5a7899"/><path d="M-9 35 L-12 60 M9 35 L12 60" stroke="#30465a" stroke-width="12" stroke-linecap="round"/><path d="M-16 8 L-30 32 M16 8 L30 32" stroke="#dba781" stroke-width="8" stroke-linecap="round"/></g>
+<!-- sobreposição visual para alertar parar --> <g id="stopSign" opacity="0"><rect x="310" y="446" width="222" height="53" rx="16" fill="#fff8db" stroke="#daaf5d" stroke-width="3"/><text x="421" y="481" text-anchor="middle" font-size="27" font-weight="900" fill="#8a583c">PARE E ESPERE</text></g>
+<!-- cenário extra: rua sem semáforo -->
+<g id="cautionScene" opacity="0"><rect x="493" y="145" width="62" height="84" rx="12" fill="#fff7dc" stroke="#d1ad5b" stroke-width="3"/><path d="M524 157 L545 196 H503 Z" fill="#ffd45f" stroke="#ac7d1c" stroke-width="3"/><text x="524" y="190" text-anchor="middle" font-size="22" font-weight="900" fill="#805515">!</text></g>
+<!-- cenário extra: ônibus no ponto -->
+<g id="busScene" opacity="0"><g transform="translate(548 264)"><rect width="238" height="88" rx="18" fill="#f1c54d" stroke="#c4931a" stroke-width="4"/><rect x="18" y="15" width="154" height="29" rx="8" fill="#dff6ff" stroke="#8ab0c8" stroke-width="3"/><rect x="180" y="14" width="42" height="58" rx="7" fill="#dff6ff" stroke="#8ab0c8" stroke-width="3"/><circle cx="47" cy="84" r="15" fill="#394b5e"/><circle cx="186" cy="84" r="15" fill="#394b5e"/><text x="119" y="64" text-anchor="middle" font-size="19" font-weight="900" fill="#795f0f">ÔNIBUS</text></g><rect x="708" y="128" width="8" height="72" fill="#6f8198"/><rect x="687" y="132" width="45" height="29" rx="4" fill="#bdddff" stroke="#7ea8cf" stroke-width="3"/><text x="709" y="151" text-anchor="middle" font-size="10" font-weight="900" fill="#335a81">PONTO</text></g>
+</svg>
+<div class="ped" id="ped" aria-hidden="true"><svg viewBox="0 0 80 110"><circle cx="40" cy="20" r="16" fill="#eab58e"/><path d="M24 14 Q38 -1 56 14" fill="#664535"/><rect x="25" y="38" width="30" height="38" rx="10" fill="#db7098"/><path d="M27 48 L18 73 M53 48 L62 73" stroke="#eab58e" stroke-width="9" stroke-linecap="round"/><path d="M33 73 L30 99 M47 73 L49 99" stroke="#35475e" stroke-width="12" stroke-linecap="round"/></svg></div>
+<div class="talk" id="talk">Cheguei perto da rua. O que faço?</div>
+</div>
+<div id="sceneDesc" class="sceneBadge">Cenário: faixa com semáforo</div><div class="mini" style="margin-top:10px">O bonequinho só se movimenta ao concluir as cinco etapas seguras. Todos os veículos e sinais são fictícios.</div></section>
+<aside class="side"><div class="panel task"><span class="stepnum" id="stepnum">Etapa 1 de 5</span><div class="question" id="question">O que faço antes de atravessar?</div><div class="options" id="options"></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="toolbar" style="margin-top:11px"><button class="primary" id="next" disabled>Próximo passo</button><button class="secondary" id="repeat">Repetir pergunta</button></div></div>
+<div class="panel"><h3>Progresso da missão</h3><div class="progress"><div id="bar" style="width:0%"></div></div><p class="mini" id="progressText" style="margin-bottom:0">0 de 5 etapas concluídas</p></div>
+<div class="panel safe"><h3>Regra importante</h3><p class="mini" style="margin-top:4px"><strong>Espere com o adulto.</strong> Use a faixa, confira o trânsito e só atravesse quando o adulto confirmar que é seguro. Mesmo o sinal verde não garante que os veículos pararam.</p></div>
+<div class="panel"><h3>Outras missões</h3><div class="options"><button class="secondary" id="again">Treinar novamente</button><button class="secondary" id="scenario">Próximo cenário</button><label for="sceneSelect" class="mini" style="display:block;margin-top:6px">Escolher cenário:</label><select id="sceneSelect" class="sceneSelect" aria-label="Escolher cenário"></select></div><p class="mini" id="situation" style="margin:8px 0 0">Situação: faixa de pedestres com semáforo</p></div></aside></div>
+<p class="foot">Material para aprendizagem acompanhada. Não substitui prática na rua supervisionada por adulto, nem avaliação de segurança no trânsito.</p></main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let soundOn=false, audioContext=null;
+function playTone(type){
+ if(!soundOn)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!audioContext)audioContext=new AudioCtx();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const now=audioContext.currentTime;
+  const notes=type==='wrong'?[220]:type==='success'?[440,550,660]:[540,740];
+  notes.forEach((hz,i)=>{
+   const osc=audioContext.createOscillator(),gain=audioContext.createGain(),at=now+i*.13;
+   osc.type='sine';osc.frequency.setValueAtTime(hz,at);
+   gain.gain.setValueAtTime(0.0001,at);
+   gain.gain.exponentialRampToValueAtTime(0.09,at+.015);
+   gain.gain.exponentialRampToValueAtTime(0.0001,at+.115);
+   osc.connect(gain);gain.connect(audioContext.destination);osc.start(at);osc.stop(at+.125);
+  });
+ }catch(e){} 
+}
+
+const situations=[
+ {name:'Faixa com semáforo',scene:'signal',context:'Você está com um adulto perto da faixa. O sinal está vermelho.',questions:[
+  ['O que faço ao chegar perto da rua?',['Paro na calçada.','Corro para a rua.'],0,'Muito bem! Primeiro, paro em um lugar seguro.'],
+  ['O sinal de pedestres está vermelho. O que faço?',['Espero com o adulto.','Atravesso correndo.'],0,'Isso! Vermelho significa esperar.'],
+  ['O sinal ficou verde. Já posso sair sem olhar?',['Não. Espero o adulto conferir o trânsito.','Sim. Vou sozinho.'],0,'Correto! Ainda é preciso verificar se os veículos pararam.'],
+  ['O adulto confirmou que está seguro. Por onde atravesso?',['Pela faixa, junto do adulto.','Fora da faixa.'],0,'Isso! Caminhamos juntos pela faixa.'],
+  ['Durante a travessia, o que faço?',['Continuo caminhando com atenção e com o adulto.','Paro no meio para brincar.'],0,'Muito bem! Mantemos a atenção até chegar à outra calçada.']
+ ]},
+ {name:'Carros próximos',scene:'cars',context:'Você chegou com um adulto à faixa. Há carros passando.',questions:[
+  ['Há uma rua à frente. O que faço?',['Paro antes da rua.','Entro na rua.'],0,'Isso! Primeiro paro em segurança.'],
+  ['Há carros passando. O que faço?',['Espero com o adulto.','Atravesso porque estou com pressa.'],0,'Correto! Nunca atravessamos diante de carros em movimento.'],
+  ['Os carros parecem parar. Posso ir imediatamente?',['Não. O adulto precisa confirmar que é seguro.','Sim. Os carros sempre param.'],0,'Isso! É preciso confirmar que todos os veículos pararam.'],
+  ['O adulto confirmou a travessia segura. Onde caminho?',['Na faixa, junto do adulto.','No meio da pista, longe da faixa.'],0,'Muito bem! Usamos o local adequado.'],
+  ['Estou atravessando. O que faço?',['Continuo atento até a outra calçada.','Paro para olhar o celular.'],0,'Ótimo! A atenção continua até a chegada.']
+ ]},
+ {name:'Preciso de ajuda',scene:'help',context:'Você está acompanhado, mas não sabe quando atravessar.',questions:[
+  ['Estou em dúvida. O que faço?',['Paro na calçada.','Dou um passo na rua para ver.'],0,'Muito bem! Parar é uma boa decisão.'],
+  ['Não sei se o sinal permite atravessar. O que faço?',['Pergunto ao adulto.','Adivinho.'],0,'Isso! Posso pedir ajuda.'],
+  ['O adulto diz: “Espere”. O que faço?',['Espero na calçada.','Vou mesmo assim.'],0,'Muito bem! Espero em local seguro.'],
+  ['O adulto verificou o trânsito e confirmou que é seguro. Como atravesso?',['Junto com ele, pela faixa.','Sozinho, correndo.'],0,'Isso! A travessia é acompanhada.'],
+  ['Cheguei ao outro lado. O que faço?',['Continuo na calçada, com o adulto.','Volto para a rua.'],0,'Concluímos com segurança.']
+ ]},
+ {name:'Rua sem semáforo',scene:'caution',context:'Você está com um adulto em uma faixa sem semáforo.',questions:[
+  ['Cheguei perto da rua. O que faço?',['Paro na calçada.','Saio andando para a pista.'],0,'Muito bem! Primeiro eu paro em um lugar seguro.'],
+  ['Não há semáforo. O que faço agora?',['Espero o adulto olhar os dois lados.','Atravesso porque não tem sinal.'],0,'Isso! Sem semáforo, precisamos olhar os dois lados com cuidado.'],
+  ['Os carros estão diminuindo. Já posso ir?',['Ainda não. O adulto confirma se todos pararam.','Sim. Vou rápido.'],0,'Correto! Só atravessamos quando o adulto confirma que é seguro.'],
+  ['O adulto disse que está seguro. Por onde atravesso?',['Na faixa, junto do adulto.','Longe da faixa.'],0,'Isso! Atravessamos pela faixa.'],
+  ['Enquanto atravesso, o que faço?',['Continuo atento até chegar à calçada.','Corro e olho para trás.'],0,'Muito bem! Caminho com atenção até o fim.']
+ ]},
+ {name:'Ônibus no ponto',scene:'bus',context:'Você desceu do ônibus com um adulto. O ônibus está parado no ponto.',questions:[
+  ['Acabei de descer do ônibus. O que faço?',['Fico com o adulto na calçada.','Saio andando para a rua.'],0,'Muito bem! Primeiro eu fico em local seguro, com o adulto.'],
+  ['O ônibus está na frente. Posso atravessar na frente dele?',['Não. Espero e vou com o adulto até a faixa.','Sim. Passo correndo na frente.'],0,'Isso! Nunca atravessamos na frente do ônibus.'],
+  ['Cheguei à faixa com o adulto. O que faço?',['Paro e espero o adulto verificar o trânsito.','Entro logo na rua.'],0,'Correto! Paro e espero a conferência do adulto.'],
+  ['O adulto confirmou que está seguro. Como atravesso?',['Pela faixa, junto do adulto.','Sozinho, correndo.'],0,'Muito bem! Atravessamos juntos, pela faixa.'],
+  ['Cheguei ao outro lado. O que faço?',['Continuo na calçada com o adulto.','Volto para perto do ônibus.'],0,'Ótimo! Depois da travessia, continuo em local seguro.']
+ ]},
+ {name:'Bicicleta perto da faixa',scene:'bike',context:'Você está com um adulto na faixa. Uma bicicleta se aproxima.',questions:[
+  ['Uma bicicleta se aproxima. O que faço?',['Paro na calçada.','Entro na faixa correndo.'],0,'Isso! Paro em local seguro.'],
+  ['A bicicleta ainda está chegando. O que faço?',['Espero com o adulto.','Atravesso na frente da bicicleta.'],0,'Muito bem! Espero a bicicleta passar ou parar em segurança.'],
+  ['A bicicleta passou. Posso atravessar sem olhar?',['Não. O adulto verifica os dois lados e os outros veículos.','Sim. A rua ficou livre para sempre.'],0,'Correto! É preciso observar todo o trânsito.'],
+  ['O adulto confirmou que é seguro. Por onde atravesso?',['Pela faixa, junto do adulto.','Pelo meio da rua.'],0,'Isso! Vamos pela faixa com o adulto.'],
+  ['Durante a travessia, o que faço?',['Caminho com atenção até a calçada.','Paro para brincar.'],0,'Muito bem! Atenção até chegar do outro lado.']
+ ]},
+ {name:'Dia de chuva',scene:'rain',context:'Está chovendo. Você está com um adulto perto da faixa.',questions:[
+  ['A rua está molhada. O que faço ao chegar?',['Paro em local seguro, com o adulto.','Corro para atravessar logo.'],0,'Isso! Não corro sobre a pista molhada.'],
+  ['A chuva dificulta ver os carros. O que faço?',['Espero o adulto observar o trânsito.','Saio sem olhar porque estou com pressa.'],0,'Muito bem! Chuva exige ainda mais atenção.'],
+  ['Um carro se aproxima pela rua molhada. O que faço?',['Espero o carro passar ou parar com segurança.','Acho que ele vai frear a tempo.'],0,'Correto! Veículos podem levar mais tempo para parar.'],
+  ['O adulto confirmou que é seguro. Como atravesso?',['Pela faixa, andando com cuidado e com o adulto.','Correndo e pulando nas poças.'],0,'Isso! Caminhamos com cuidado.'],
+  ['Cheguei ao outro lado. O que faço?',['Fico na calçada com o adulto.','Volto para brincar na rua.'],0,'Ótimo! Permanecemos em lugar seguro.']
+ ]},
+ {name:'Saída de garagem',scene:'garage',context:'Você caminha com um adulto na calçada. Há uma garagem e um carro pode sair.',questions:[
+  ['Vejo uma garagem à frente. O que faço?',['Presto atenção e fico com o adulto.','Corro sem olhar.'],0,'Muito bem! Carros podem sair de garagens.'],
+  ['Um carro começa a sair. O que faço?',['Paro longe da entrada, com o adulto.','Passo atrás do carro.'],0,'Isso! Não passo atrás de um carro saindo.'],
+  ['O carro parece parado. Posso passar imediatamente?',['Não. O adulto verifica se o motorista percebeu nossa presença.','Sim. Posso passar bem perto.'],0,'Correto! É preciso confirmar a segurança.'],
+  ['O adulto conferiu o caminho. Como seguimos?',['Pela calçada, juntos e atentos.','Pela rua, sem olhar.'],0,'Muito bem! Seguimos com cuidado na calçada.'],
+  ['Depois da garagem, o que faço?',['Continuo pela calçada com o adulto.','Volto para perto do carro.'],0,'Ótimo! Continuamos em local seguro.']
+ ]},
+ {name:'Carro fazendo conversão',scene:'turn',context:'Você está com um adulto na faixa. Um carro está fazendo uma curva perto dela.',questions:[
+  ['Um carro vai virar perto da faixa. O que faço?',['Paro na calçada, com o adulto.','Entro na frente do carro.'],0,'Isso! Primeiro espero em lugar seguro.'],
+  ['O sinal de pedestres está verde. O carro pode virar?',['Sim. Ainda preciso esperar o adulto conferir o trânsito.','Não. Verde garante que nenhum carro virá.'],0,'Correto! Mesmo com sinal verde, carros podem fazer conversões.'],
+  ['O motorista parece estar olhando para outro lugar. O que faço?',['Continuo esperando com o adulto.','Atravesso achando que fui visto.'],0,'Muito bem! Nunca presumimos que o motorista nos viu.'],
+  ['O carro já terminou a curva. Posso ir sozinho?',['Não. Espero o adulto confirmar que está seguro.','Sim. Posso ir correndo.'],0,'Isso! Verificamos se há outros veículos.'],
+  ['O adulto confirmou que está seguro. Como atravesso?',['Pela faixa, caminhando junto do adulto.','Correndo na diagonal.'],0,'Muito bem! Caminhamos juntos até a outra calçada.']
+ ]}
+];
+let scenarioIndex=0,step=0,answered=false,moving=false,done=false;
+function chooseScenario(i){scenarioIndex=i;reset();}
+function reset(){
+ step=0;answered=false;moving=false;done=false;
+ $('ped').classList.remove('walk');$('adult').setAttribute('transform','translate(300 467)');
+ $('lightRed').classList.remove('off');$('lightGreen').classList.add('off');
+ $('stopSign').setAttribute('opacity','0');$('cars').classList.remove('hidden','scene-suppressed');
+ ['signalGroup','cautionScene','busScene','bikeScene','rainScene','garageScene','turnScene'].forEach(id=>$(id).setAttribute('opacity','0'));
+ const scene=situations[scenarioIndex].scene;
+ if(scene==='signal'||scene==='cars'||scene==='help'||scene==='rain'||scene==='turn') $('signalGroup').setAttribute('opacity','1');
+ if(scene==='caution')$('cautionScene').setAttribute('opacity','1');
+ if(scene==='bus'){$('busScene').setAttribute('opacity','1');$('cars').classList.add('hidden');}
+ if(scene==='bike'){$('bikeScene').setAttribute('opacity','1');$('cars').classList.add('scene-suppressed');}
+ if(scene==='rain')$('rainScene').setAttribute('opacity','1');
+ if(scene==='garage'){$('garageScene').setAttribute('opacity','1');$('signalGroup').setAttribute('opacity','0');}
+ if(scene==='turn'){$('turnScene').setAttribute('opacity','1');$('cars').classList.add('scene-suppressed');}
+ $('situation').textContent='Situação: '+situations[scenarioIndex].name;
+ $('sceneDesc').textContent='Cenário '+(scenarioIndex+1)+' de '+situations.length+': '+situations[scenarioIndex].name;
+ $('sceneSelect').value=String(scenarioIndex);
+ render();
+}
+function render(){const s=situations[scenarioIndex], q=s.questions[step];$('stepnum').textContent=`Etapa ${step+1} de 5`;$('question').textContent=q[0];$('options').innerHTML='';// Embaralha as posições das respostas a cada pergunta exibida, preservando o índice correto original.
+const shuffled=q[1].map((answer,originalIndex)=>({answer,originalIndex}));
+for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+shuffled.forEach(({answer,originalIndex})=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=answer;b.addEventListener('click',()=>choose(originalIndex,b));$('options').appendChild(b)});$('next').disabled=true;$('next').textContent=step===4?(s.scene==='garage'?'Seguir com o adulto':'Atravessar com o adulto'):'Próximo passo';$('feedback').className='feedback';$('feedback').textContent='';$('bar').style.width=(step*20)+'%';$('progressText').textContent=`${step} de 5 etapas concluídas`;$('talk').textContent=s.context;answered=false;$('stopSign').setAttribute('opacity', step===1 ? '1' : '0'); if(s.scene==='signal' && step===2){$('lightRed').classList.add('off');$('lightGreen').classList.remove('off');} else {$('lightRed').classList.remove('off');$('lightGreen').classList.add('off');}}
+function choose(i,b){if(answered||moving||done)return;const q=situations[scenarioIndex].questions[step],good=i===q[2];document.querySelectorAll('.choice').forEach(x=>x.classList.remove('correct','incorrect'));b.classList.add(good?'correct':'incorrect');$('feedback').className='feedback show '+(good?'yes':'no');$('feedback').textContent=good?q[3]:'Ainda não. Vamos escolher uma ação mais segura.';playTone(good?'correct':'wrong');if(good){answered=true;$('next').disabled=false;document.querySelectorAll('.choice').forEach(x=>x.disabled=true);$('talk').textContent=q[3];}}
+function walk(){moving=true;done=true;$('stepnum').textContent='Missão concluída';$('question').textContent=situations[scenarioIndex].scene==='garage'?'Muito bem! Passamos pela garagem com segurança.':'Muito bem! Chegamos à outra calçada.';$('options').innerHTML='';$('feedback').className='feedback show yes';$('feedback').textContent='Você completou as 5 etapas. No mundo real, continue acompanhado de um adulto.';playTone('success');$('next').disabled=true;$('next').textContent='Concluído';$('stopSign').setAttribute('opacity','0');$('cars').classList.add('hidden');if(situations[scenarioIndex].scene!=='garage'){$('ped').classList.add('walk');$('adult').setAttribute('transform','translate(300 170)');}$('bar').style.width='100%';$('progressText').textContent='5 de 5 etapas concluídas';$('talk').textContent=situations[scenarioIndex].scene==='garage'?'Seguindo pela calçada com o adulto...':'Atravessando juntos pela faixa...';setTimeout(()=>{$('talk').textContent='Chegamos! Muito bem!';moving=false;},2900)}
+$('next').addEventListener('click',()=>{if(!answered||moving||done)return;if(step===4){walk();return;}step++;render();});$('repeat').addEventListener('click',()=>{$('talk').textContent=$('question').textContent;});$('again').addEventListener('click',reset);$('restart').addEventListener('click',reset);$('scenario').addEventListener('click',()=>chooseScenario((scenarioIndex+1)%situations.length)); $('sceneSelect').innerHTML=situations.map((item,i)=>`<option value="${i}">${i+1}. ${item.name}</option>`).join(''); $('sceneSelect').addEventListener('change',e=>chooseScenario(Number(e.target.value))); $('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'Som: ligado':'Som: desligado';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn)playTone('correct');});$('big').addEventListener('click',()=>{document.body.classList.toggle('large');$('big').textContent=document.body.classList.contains('large')?'Tamanho normal':'Figuras e letras grandes'});reset();
+})();
+</script></body></html>
